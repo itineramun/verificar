@@ -299,6 +299,7 @@
       document.getElementById('cod').value = inicial;
       buscar();
     }
+    if (!inicial) fetch(API + '?acao=ping').catch(function () {});
   </script>
 </body>
 </html>
