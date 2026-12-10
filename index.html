@@ -449,4 +449,61 @@
         item.appendChild(el('span', 'main', tipo === 'Organização' ? 'Organização da ITINERA MUN' : (String(r.evento || '').trim() || TITULO[tipo] || 'Certificado')));
         var det = tipo === 'Premiação' ? r.premio : r.funcao;
         if (String(det || '').trim()) item.appendChild(el('span', 'det', String(det).trim()));
-        if (String(r.data ||
+        if (String(r.data || '').trim()) item.appendChild(el('span', 'data', String(r.data).trim()));
+        item.onclick = function () { abrir(r.codigo, item); };
+        d.appendChild(item);
+      });
+      rolar();
+    }
+
+    function abrir(codigo, item) {
+      var meu = ++pedido;
+      item.disabled = true;
+      chamar('buscar', codigo)
+        .then(function (r) { if (meu === pedido) mostrar(r, true); })
+        .catch(function () { if (meu === pedido) erro(); });
+    }
+
+    function erro() {
+      fim();
+      aviso('Não foi possível consultar', 'Houve uma falha na consulta. Verifique a internet e tente novamente.');
+    }
+
+    function buscar() {
+      var valor = document.getElementById('cod').value.trim();
+      if (!valor) return;
+      if (modo === 'nome' && valor.split(/\s+/).length < 2) {
+        aviso('Digite o nome completo', 'A pesquisa por nome precisa de nome e sobrenome, como está no certificado.');
+        return;
+      }
+      var meu = ++pedido;
+      var b = document.getElementById('btn');
+      b.disabled = true;
+      b.textContent = 'Buscando...';
+      esqueleto();
+      if (modo === 'nome') {
+        chamar('nome', valor)
+          .then(function (r) { if (meu === pedido) mostrarLista(r); })
+          .catch(function () { if (meu === pedido) erro(); });
+      } else {
+        chamar('buscar', valor)
+          .then(function (r) { if (meu === pedido) mostrar(r, false); })
+          .catch(function () { if (meu === pedido) erro(); });
+      }
+    }
+
+    var campo = document.getElementById('cod');
+    campo.addEventListener('keydown', function (e) { if (e.key === 'Enter') buscar(); });
+    campo.addEventListener('focus', aquecer, { once: true });
+    campo.placeholder = 'ITM-' + new Date().getFullYear() + '-PAR-XXXXXX';
+
+    var inicial = new URLSearchParams(location.search).get('id') || '';
+    if (inicial) {
+      campo.value = inicial;
+      buscar();
+    } else {
+      aquecer();
+    }
+  </script>
+</body>
+</html>
