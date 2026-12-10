@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#14253F">
   <title>Certificados | ITINERA MUN</title>
+  <meta name="description" content="Pesquise pelo seu nome completo, baixe seus certificados da ITINERA MUN e confira a autenticidade.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Certificados | ITINERA MUN">
+  <meta property="og:description" content="Baixe seus certificados e confira a autenticidade.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2314253F'/%3E%3Cpath d='M20 33l9 9 16-19' fill='none' stroke='%23E9D6A8' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://script.google.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,30 +26,23 @@
       --ease:cubic-bezier(.2,.8,.2,1);
     }
     *{box-sizing:border-box}
+    [hidden]{display:none!important}
     html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
     body{margin:0;font-family:var(--sans);background:var(--papel);color:var(--tinta);line-height:1.5;padding-bottom:env(safe-area-inset-bottom)}
 
-    /* Cabeçalho */
     header{position:relative;overflow:hidden;background:radial-gradient(120% 140% at 80% 0%,#2A5280 0%,var(--marinho) 62%);color:#fff;text-align:center;padding:calc(44px + env(safe-area-inset-top)) 20px 96px}
     header svg.mapa{position:absolute;left:50%;top:50%;width:max(900px,120%);aspect-ratio:1;margin:calc(max(900px,120%) / -2) 0 0 calc(max(900px,120%) / -2);opacity:.15;animation:gira 160s linear infinite}
     @keyframes gira{to{transform:rotate(360deg)}}
     header>*:not(svg){position:relative}
     header .marca{font-family:var(--serif);font-size:15px;letter-spacing:.32em;text-transform:uppercase;color:var(--ouro-cl);margin:0 0 14px;animation:sobe .8s var(--ease) both}
-    header h1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(30px,7vw,44px);line-height:1.1;letter-spacing:-.01em;animation:sobe .8s .1s var(--ease) both}
-    header p.sub{margin:12px auto 0;max-width:430px;font-size:15px;color:#C5D2E6;animation:sobe .8s .2s var(--ease) both}
+    header h1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(32px,7vw,46px);line-height:1.1;letter-spacing:-.01em;animation:sobe .8s .1s var(--ease) both}
+    header p.sub{margin:12px auto 0;max-width:440px;font-size:15px;color:#C5D2E6;animation:sobe .8s .2s var(--ease) both}
     @keyframes sobe{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
     main{max-width:580px;margin:-60px auto 40px;padding:0 16px;position:relative}
 
-    /* Busca */
-    .busca{background:var(--folha);border-radius:18px;padding:20px;box-shadow:0 22px 44px -20px rgba(20,37,63,.5),0 0 0 1px var(--linha);animation:sobe .8s .3s var(--ease) both}
-    .busca label{display:block;font-size:14px;font-weight:600;margin-bottom:10px;color:var(--azul)}
-    .abas{position:relative;display:flex;padding:4px;background:var(--papel);border-radius:12px;margin-bottom:18px}
-    .abas .pilula{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:#fff;border-radius:9px;box-shadow:0 1px 5px rgba(20,37,63,.2);transition:transform .35s var(--ease)}
-    .abas[data-modo="nome"] .pilula{transform:translateX(100%)}
-    .abas button{position:relative;flex:1;min-height:44px;background:transparent;color:var(--suave);border-radius:9px;font-size:14px;transition:color .25s}
-    .abas button:hover{background:transparent;color:var(--azul)}
-    .abas button[aria-selected="true"]{color:var(--azul)}
+    .busca{background:var(--folha);border-radius:18px;padding:22px;box-shadow:0 22px 44px -20px rgba(20,37,63,.5),0 0 0 1px var(--linha);animation:sobe .8s .3s var(--ease) both}
+    .busca label{display:block;font-size:15px;font-weight:600;margin-bottom:10px;color:var(--azul)}
     .linha{display:flex;gap:10px}
     input{flex:1;min-width:0;min-height:50px;padding:0 14px;font:500 16px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--tinta);background:var(--papel);border:1.5px solid var(--linha);border-radius:12px;transition:border-color .2s,box-shadow .2s,background .2s}
     input.modo-nome{text-transform:none;letter-spacing:0}
@@ -53,22 +51,21 @@
     button{font:600 15px var(--sans);color:#fff;background:var(--azul);border:0;border-radius:12px;padding:0 24px;cursor:pointer;transition:background .2s,transform .12s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
     button:hover{background:var(--marinho)}
     button:active{transform:scale(.97)}
-    button:focus-visible{outline:3px solid var(--onu);outline-offset:2px}
+    button:focus-visible,a:focus-visible{outline:3px solid var(--onu);outline-offset:2px}
     button:disabled{opacity:.65;cursor:default}
     .dica{margin:10px 0 0;font-size:13px;color:var(--suave)}
+    .link,.link:hover{display:inline;background:none;color:var(--azul);padding:0;margin-top:12px;font-size:14px;font-weight:600;border-radius:4px;text-decoration:underline;text-underline-offset:3px;box-shadow:none}
 
     #res{display:none;margin-top:22px;scroll-margin-top:16px}
     .voltar,.voltar:hover{background:none;color:var(--azul);padding:6px 0;margin:0 0 8px;font-size:14px;min-height:36px}
     .voltar:hover{text-decoration:underline}
     .entra{opacity:0;animation:sobe .55s var(--ease) forwards;animation-delay:calc(var(--i,0) * 70ms)}
 
-    /* Esqueleto de carregamento */
     .esq{background:var(--folha);border-radius:16px;padding:26px;box-shadow:0 0 0 1px var(--linha)}
     .esq i{display:block;height:14px;border-radius:7px;margin:0 0 14px;background:linear-gradient(90deg,#E8ECF3 25%,#F5F7FB 50%,#E8ECF3 75%);background-size:200% 100%;animation:brilho 1.2s linear infinite}
     .esq i.a{width:40%;height:22px}.esq i.b{width:75%;height:26px}.esq i.c{width:55%}.esq i.d{width:85%;margin-bottom:0}
     @keyframes brilho{to{background-position:-200% 0}}
 
-    /* Lista por nome */
     .resumo{margin:0 0 4px;font-size:14px;color:var(--suave)}
     .resumo strong{color:var(--marinho)}
     .ano{display:flex;align-items:center;gap:12px;margin:22px 0 10px;font-family:var(--serif);font-size:24px;font-weight:600;color:var(--marinho)}
@@ -85,7 +82,6 @@
     .item .det{display:block;margin-top:2px;font-size:14px}
     .item .data{display:block;margin-top:2px;font-size:13px;color:var(--suave)}
 
-    /* Certificado */
     .cert{position:relative;background:var(--folha);border-radius:18px;padding:30px 26px 26px 30px;box-shadow:0 22px 44px -24px rgba(20,37,63,.55),0 0 0 1px var(--linha);overflow:hidden;animation:abrir .6s var(--ease)}
     .cert::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--acento)}
     .cert::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(233,214,168,.45),transparent);transform:skewX(-18deg);animation:brilha 1.4s .5s var(--ease) 1 both;pointer-events:none}
@@ -131,10 +127,18 @@
     .vazio .icone{width:46px;height:46px;margin:0 auto 10px;color:var(--no)}
     .vazio h2{margin:0;font-family:var(--serif);font-size:23px;color:var(--no)}
     .vazio p{margin:6px 0 0;color:var(--suave);font-size:15px}
+    .vazio button{margin-top:16px;min-height:46px}
 
-    footer{text-align:center;font-size:13px;color:var(--suave);padding:0 20px 32px}
+    footer{max-width:580px;margin:0 auto;text-align:center;font-size:13px;color:var(--suave);padding:0 20px 36px}
     footer p{margin:0 0 6px}
-    footer a{color:var(--azul);font-weight:600}
+    footer a.fale{color:var(--azul);font-weight:600}
+    #cbox{margin:14px auto 0;padding:16px;max-width:420px;background:var(--folha);border:1px solid var(--linha);border-radius:14px;box-shadow:0 10px 24px -16px rgba(20,37,63,.45);animation:abrir .4s var(--ease)}
+    #cbox p{margin:0 0 12px;color:var(--tinta)}
+    .acoes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+    .acoes a,.acoes button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 16px;font:600 14px var(--sans);color:var(--azul);background:var(--papel);border:1px solid var(--linha);border-radius:10px;text-decoration:none;cursor:pointer}
+    .acoes a:hover,.acoes button:hover{background:#fff;border-color:var(--onu);color:var(--azul)}
+    .acoes a.forte{background:var(--azul);color:#fff;border-color:var(--azul)}
+    .acoes a.forte:hover{background:var(--marinho);color:#fff}
 
     @media (max-width:440px){
       header{padding-bottom:88px}
@@ -142,9 +146,9 @@
       button.ver{min-height:50px}
       .dados{grid-template-columns:1fr}
       .cert{padding:26px 20px 22px 24px}
-      .busca{padding:16px}
+      .busca{padding:18px}
     }
-    @media (min-width:760px){main{margin-top:-68px}.busca{padding:26px}.cert{padding:36px 34px 30px 38px}}
+    @media (min-width:760px){main{margin-top:-68px}.busca{padding:28px}.cert{padding:36px 34px 30px 38px}}
     @media (prefers-reduced-motion:reduce){
       *,*::before,*::after{animation:none!important;transition:none!important}
       .entra{opacity:1}.selo .traco{stroke-dashoffset:0}
@@ -160,34 +164,40 @@
       <line x1="20" y1="400" x2="780" y2="400"/><line x1="400" y1="20" x2="400" y2="780"/>
     </svg>
     <p class="marca">ITINERA MUN</p>
-    <h1>Verificação de certificados</h1>
-    <p class="sub">Confirme a autenticidade de um certificado pelo código do QR ou encontre os seus pelo nome completo.</p>
+    <h1>Seus certificados</h1>
+    <p class="sub">Pesquise pelo seu nome completo para baixar seus certificados. Cada um traz um código único que confirma a autenticidade.</p>
   </header>
 
   <main>
     <section class="busca">
-      <div class="abas" id="abas" data-modo="codigo" role="tablist">
-        <span class="pilula"></span>
-        <button id="aba-codigo" role="tab" aria-selected="true" onclick="trocarModo('codigo')">Por código</button>
-        <button id="aba-nome" role="tab" aria-selected="false" onclick="trocarModo('nome')">Por nome</button>
-      </div>
-      <label for="cod" id="rotulo">Código do certificado</label>
+      <label for="cod" id="rotulo">Seu nome completo</label>
       <div class="linha">
-        <input id="cod" placeholder="ITM-2026-PAR-XXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search">
-        <button id="btn" class="ver" onclick="buscar()">Verificar</button>
+        <input id="cod" class="modo-nome" placeholder="Ex.: Maria da Silva Souza" autocomplete="name" autocapitalize="words" spellcheck="false" enterkeyhint="search">
+        <button id="btn" class="ver" onclick="buscar()">Pesquisar</button>
       </div>
-      <p class="dica" id="dica">O código fica logo abaixo do QR, no rodapé do certificado.</p>
+      <p class="dica" id="dica">Digite nome e sobrenome, como na inscrição. Maiúsculas e acentos não importam.</p>
+      <button id="alt" class="link" type="button" onclick="trocarModo('codigo')">Prefere pesquisar pelo código do certificado?</button>
     </section>
     <div id="res" aria-live="polite"></div>
   </main>
 
   <footer>
-    <p>Consulta pública de autenticidade de certificados da ITINERA MUN.</p>
-    <p>Encontrou algum problema? <a id="contato" href="mailto:itineramun@gmail.com?subject=Problema%20na%20verifica%C3%A7%C3%A3o%20de%20certificado">Entre em contato.</a></p>
+    <p>Certificados da ITINERA MUN. Confira a autenticidade pelo código impresso em cada certificado.</p>
+    <p>Encontrou algum problema? <a class="fale" href="#" id="falar" onclick="abrirContato(event)" aria-expanded="false" aria-controls="cbox">Entre em contato.</a></p>
+    <div id="cbox" hidden>
+      <p>Escreva para <strong>itineramun@gmail.com</strong></p>
+      <div class="acoes">
+        <a id="gmail" class="forte" target="_blank" rel="noopener">Abrir no Gmail</a>
+        <a id="mailto">App de e-mail</a>
+        <button type="button" id="copiar" onclick="copiar(this)">Copiar e-mail</button>
+      </div>
+    </div>
   </footer>
 
   <script>
     var API = 'https://script.google.com/macros/s/AKfycbwptLwH2vaUYly4UtEqVIB7slZs3Y-VS6oDkx62xGRB3XWvSG3rXSQXqCzgpT7E0A/exec';
+    var EMAIL = 'itineramun@gmail.com';
+    var ASSUNTO = 'Problema com meu certificado';
 
     var CAMPOS = {
       'Participação': [['Evento','evento'],['Função','funcao'],['Delegação','delegacao'],['Comitê','comite'],['Carga horária','horas'],['Data','data']],
@@ -204,7 +214,7 @@
     var ICONE_BAIXAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
     var ICONE_VAZIO = '<svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5M8.5 8.5l5 5M13.5 8.5l-5 5"/></svg>';
 
-    var modo = 'codigo';
+    var modo = 'nome';
     var ultimaLista = null;
     var pedido = 0;
     var CACHE = {};
@@ -217,6 +227,36 @@
       return e;
     }
     function entra(e, i) { e.classList.add('entra'); e.style.setProperty('--i', i); return e; }
+
+    /* ---------- Contato ---------- */
+    function atualizarContato() {
+      var s = encodeURIComponent(ASSUNTO);
+      document.getElementById('gmail').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + EMAIL + '&su=' + s;
+      document.getElementById('mailto').href = 'mailto:' + EMAIL + '?subject=' + s;
+    }
+    function abrirContato(ev) {
+      ev.preventDefault();
+      var box = document.getElementById('cbox');
+      box.hidden = !box.hidden;
+      document.getElementById('falar').setAttribute('aria-expanded', String(!box.hidden));
+      atualizarContato();
+    }
+    function copiar(btn) {
+      function ok() {
+        btn.textContent = 'E-mail copiado!';
+        setTimeout(function () { btn.textContent = 'Copiar e-mail'; }, 2000);
+      }
+      function plano() {
+        var i = document.createElement('input');
+        i.value = EMAIL;
+        document.body.appendChild(i);
+        i.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(i);
+        ok();
+      }
+      try { navigator.clipboard.writeText(EMAIL).then(ok, plano); } catch (e) { plano(); }
+    }
 
     /* ---------- Rede: cache, tempo limite e nova tentativa ---------- */
     function pedir(acao, valor, n) {
@@ -272,12 +312,17 @@
       ['a', 'b', 'c', 'd'].forEach(function (c) { s.appendChild(el('i', c)); });
       d.appendChild(s);
     }
-    function aviso(titulo, texto) {
+    function aviso(titulo, texto, acaoTxt, acaoFn) {
       var d = painel();
       var v = el('div', 'vazio');
       v.innerHTML = ICONE_VAZIO;
       v.appendChild(el('h2', '', titulo));
       v.appendChild(el('p', '', texto));
+      if (acaoTxt) {
+        var b = el('button', '', acaoTxt);
+        b.onclick = acaoFn;
+        v.appendChild(b);
+      }
       d.appendChild(v);
       rolar();
     }
@@ -288,24 +333,27 @@
       pedido++;
       ultimaLista = null;
       var inp = document.getElementById('cod');
-      document.getElementById('abas').setAttribute('data-modo', m);
-      document.getElementById('aba-codigo').setAttribute('aria-selected', m === 'codigo');
-      document.getElementById('aba-nome').setAttribute('aria-selected', m === 'nome');
       inp.value = '';
       var d = document.getElementById('res'); d.innerHTML = ''; d.style.display = 'none';
       fim();
       if (m === 'nome') {
-        document.getElementById('rotulo').textContent = 'Nome completo';
+        document.getElementById('rotulo').textContent = 'Seu nome completo';
         inp.className = 'modo-nome';
         inp.placeholder = 'Ex.: Maria da Silva Souza';
+        inp.setAttribute('autocomplete', 'name');
         inp.setAttribute('autocapitalize', 'words');
-        document.getElementById('dica').textContent = 'Digite o nome completo, como está no certificado. Maiúsculas e acentos não importam.';
+        document.getElementById('dica').textContent = 'Digite nome e sobrenome, como na inscrição. Maiúsculas e acentos não importam.';
+        document.getElementById('alt').textContent = 'Prefere pesquisar pelo código do certificado?';
+        document.getElementById('alt').onclick = function () { trocarModo('codigo'); };
       } else {
         document.getElementById('rotulo').textContent = 'Código do certificado';
         inp.className = '';
         inp.placeholder = 'ITM-' + new Date().getFullYear() + '-PAR-XXXXXX';
+        inp.setAttribute('autocomplete', 'off');
         inp.setAttribute('autocapitalize', 'characters');
         document.getElementById('dica').textContent = 'O código fica logo abaixo do QR, no rodapé do certificado.';
+        document.getElementById('alt').textContent = 'Voltar à pesquisa por nome';
+        document.getElementById('alt').onclick = function () { trocarModo('nome'); };
       }
       inp.focus();
     }
@@ -324,7 +372,7 @@
       chamar('pdf', codigo).then(function (r) {
         restaurar();
         if (!r) {
-          msg.textContent = 'Não foi possível obter o PDF deste certificado. Procure a organização do evento.';
+          msg.textContent = 'Não foi possível obter o PDF deste certificado. Use o link de contato abaixo.';
           return;
         }
         var bin = atob(r.base64);
@@ -356,12 +404,7 @@
         d.appendChild(v);
       }
       if (!r) {
-        var vz = el('div', 'vazio');
-        vz.innerHTML = ICONE_VAZIO;
-        vz.appendChild(el('h2', '', 'Certificado não encontrado'));
-        vz.appendChild(el('p', '', 'Confira o código digitado, sem espaços, e tente de novo.'));
-        d.appendChild(vz);
-        rolar();
+        aviso('Certificado não encontrado', 'Confira o código digitado, sem espaços, ou pesquise pelo seu nome completo.', 'Pesquisar pelo nome', function () { trocarModo('nome'); });
         return;
       }
 
@@ -370,8 +413,8 @@
       var valido = status.toLowerCase() === 'válido';
       var titulo = TITULO[tipo] || 'Certificado';
 
-      document.getElementById('contato').href = 'mailto:itineramun@gmail.com?subject=' +
-        encodeURIComponent('Problema com o certificado ' + r.codigo);
+      ASSUNTO = 'Problema com o certificado ' + r.codigo;
+      atualizarContato();
 
       var c = el('article', 'cert ' + (CLASSE[tipo] || '') + (valido ? '' : ' rev'));
 
@@ -426,7 +469,7 @@
       fim();
       if (!lista || !lista.length) {
         ultimaLista = null;
-        aviso('Nenhum certificado encontrado', 'Confira se digitou o nome completo, igual ao do certificado. Maiúsculas e acentos não importam.');
+        aviso('Nenhum certificado encontrado', 'Confira se digitou o nome completo, igual ao da inscrição. Se preferir, pesquise pelo código impresso no certificado.', 'Pesquisar pelo código', function () { trocarModo('codigo'); });
         return;
       }
       ultimaLista = lista;
@@ -434,7 +477,7 @@
 
       var resumo = el('p', 'resumo');
       resumo.appendChild(el('strong', '', lista.length + (lista.length === 1 ? ' certificado' : ' certificados')));
-      resumo.appendChild(document.createTextNode(' em nome de ' + lista[0].nome + '. Toque em um para abrir.'));
+      resumo.appendChild(document.createTextNode(' em nome de ' + lista[0].nome + '. Toque em um para abrir e baixar.'));
       d.appendChild(resumo);
 
       var anoAtual = null, n = 0;
@@ -473,7 +516,7 @@
       var valor = document.getElementById('cod').value.trim();
       if (!valor) return;
       if (modo === 'nome' && valor.split(/\s+/).length < 2) {
-        aviso('Digite o nome completo', 'A pesquisa por nome precisa de nome e sobrenome, como está no certificado.');
+        aviso('Digite o nome completo', 'A pesquisa por nome precisa de nome e sobrenome, como na inscrição.');
         return;
       }
       var meu = ++pedido;
@@ -495,10 +538,12 @@
     var campo = document.getElementById('cod');
     campo.addEventListener('keydown', function (e) { if (e.key === 'Enter') buscar(); });
     campo.addEventListener('focus', aquecer, { once: true });
-    campo.placeholder = 'ITM-' + new Date().getFullYear() + '-PAR-XXXXXX';
+    document.getElementById('alt').onclick = function () { trocarModo('codigo'); };
+    atualizarContato();
 
     var inicial = new URLSearchParams(location.search).get('id') || '';
     if (inicial) {
+      trocarModo('codigo');
       campo.value = inicial;
       buscar();
     } else {
