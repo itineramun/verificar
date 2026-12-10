@@ -4,9 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Verificação de Certificados | ITINERA MUN</title>
+  <link rel="preconnect" href="https://script.google.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <style>
     :root{
       --marinho:#14253F; --azul:#1F3A5F; --onu:#4B92DB; --ouro:#B8893A; --ouro-cl:#E9D6A8;
@@ -30,9 +31,14 @@
 
     .busca{background:var(--folha);border-radius:16px;padding:22px;box-shadow:0 18px 40px -18px rgba(20,37,63,.45),0 0 0 1px var(--linha)}
     .busca label{display:block;font-size:14px;font-weight:600;margin-bottom:10px;color:var(--azul)}
+    .abas{display:flex;gap:4px;padding:4px;background:var(--papel);border-radius:12px;margin-bottom:18px}
+    .abas button{flex:1;padding:10px;background:transparent;color:var(--suave);border-radius:9px;font-size:14px}
+    .abas button:hover{background:transparent;color:var(--azul)}
+    .abas button[aria-selected="true"],.abas button[aria-selected="true"]:hover{background:#fff;color:var(--azul);box-shadow:0 1px 4px rgba(20,37,63,.18)}
     .linha{display:flex;gap:10px}
     input{flex:1;min-width:0;padding:14px 14px;font:500 16px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--tinta);background:var(--papel);border:1.5px solid var(--linha);border-radius:10px;transition:border-color .15s,box-shadow .15s}
-    input::placeholder{color:#9AA5B8;letter-spacing:.04em}
+    input.modo-nome{text-transform:none;letter-spacing:0}
+    input::placeholder{color:#9AA5B8;letter-spacing:0;text-transform:none}
     input:focus{outline:none;border-color:var(--onu);box-shadow:0 0 0 4px rgba(75,146,219,.18);background:#fff}
     button{font:600 15px var(--sans);color:#fff;background:var(--azul);border:0;border-radius:10px;padding:0 22px;cursor:pointer;transition:background .15s,transform .1s}
     button:hover{background:var(--marinho)}
@@ -42,6 +48,26 @@
     .dica{margin:10px 0 0;font-size:13px;color:var(--suave)}
 
     #res{display:none;margin-top:22px}
+    .voltar,.voltar:hover{background:none;color:var(--azul);padding:0;margin:0 0 12px;font-size:14px}
+    .voltar:hover{text-decoration:underline}
+
+    /* Lista por nome */
+    .resumo{margin:0 0 4px;font-size:14px;color:var(--suave)}
+    .resumo strong{color:var(--marinho)}
+    .ano{display:flex;align-items:center;gap:12px;margin:22px 0 10px;font-family:var(--serif);font-size:22px;font-weight:600;color:var(--marinho)}
+    .ano::after{content:"";flex:1;height:1px;background:var(--linha)}
+    .item{display:block;width:100%;text-align:left;font-weight:400;color:var(--tinta);background:var(--folha);border:1px solid var(--linha);border-left:5px solid var(--acento);border-radius:12px;padding:14px 44px 14px 16px;margin:0 0 10px;position:relative;box-shadow:0 6px 16px -12px rgba(20,37,63,.4)}
+    .item:hover{background:#F8FAFD;border-color:var(--onu);border-left-color:var(--acento)}
+    .item::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border-top:2px solid var(--suave);border-right:2px solid var(--suave);transform:translateY(-50%) rotate(45deg)}
+    .item.t-par{--acento:var(--onu)}
+    .item.t-pre{--acento:var(--ouro)}
+    .item.t-org{--acento:#7A4BB0}
+    .item .tag{display:block;font-size:12px;font-weight:600;color:var(--suave)}
+    .item .main{display:block;margin-top:2px;font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.25;color:var(--marinho)}
+    .item .det{display:block;margin-top:2px;font-size:14px;color:var(--tinta)}
+    .item .data{display:block;margin-top:2px;font-size:13px;color:var(--suave)}
+
+    /* Certificado */
     .cert{position:relative;background:var(--folha);border-radius:16px;padding:30px 26px 26px 30px;box-shadow:0 18px 40px -22px rgba(20,37,63,.5),0 0 0 1px var(--linha);overflow:hidden;animation:abrir .5s cubic-bezier(.2,.7,.2,1)}
     .cert::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--acento)}
     .cert.t-par{--acento:var(--onu)}
@@ -104,17 +130,21 @@
     </svg>
     <p class="marca">ITINERA MUN</p>
     <h1>Verificação de certificados</h1>
-    <p class="sub">Confirme a autenticidade de um certificado digitando o código ou lendo o QR impresso nele.</p>
+    <p class="sub">Confirme a autenticidade de um certificado pelo código do QR ou encontre os seus pelo nome completo.</p>
   </header>
 
   <main>
     <section class="busca">
-      <label for="cod">Código do certificado</label>
+      <div class="abas" role="tablist">
+        <button id="aba-codigo" role="tab" aria-selected="true" onclick="trocarModo('codigo')">Por código</button>
+        <button id="aba-nome" role="tab" aria-selected="false" onclick="trocarModo('nome')">Por nome</button>
+      </div>
+      <label for="cod" id="rotulo">Código do certificado</label>
       <div class="linha">
         <input id="cod" placeholder="ITM-2026-PAR-XXXXXX" autocomplete="off" autocapitalize="characters" spellcheck="false">
         <button id="btn" class="ver" onclick="buscar()">Verificar</button>
       </div>
-      <p class="dica">O código fica logo abaixo do QR, no rodapé do certificado.</p>
+      <p class="dica" id="dica">O código fica logo abaixo do QR, no rodapé do certificado.</p>
     </section>
     <div id="res" aria-live="polite"></div>
   </main>
@@ -141,6 +171,9 @@
     var ICONE_BAIXAR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>';
     var ICONE_VAZIO = '<svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5M8.5 8.5l5 5M13.5 8.5l-5 5"/></svg>';
 
+    var modo = 'codigo';
+    var ultimaLista = null;
+
     function el(tag, cls, txt) {
       var e = document.createElement(tag);
       if (cls) e.className = cls;
@@ -148,18 +181,63 @@
       return e;
     }
 
-    function chamar(acao, codigo) {
-      return fetch(API + '?acao=' + acao + '&id=' + encodeURIComponent(codigo))
+    function chamar(acao, valor) {
+      return fetch(API + '?acao=' + acao + '&id=' + encodeURIComponent(valor))
         .then(function (resp) {
           if (!resp.ok) throw new Error('http');
           return resp.json();
         });
     }
 
+    function textoBotao() { return modo === 'nome' ? 'Pesquisar' : 'Verificar'; }
+
     function fim() {
       var b = document.getElementById('btn');
       b.disabled = false;
-      b.textContent = 'Verificar';
+      b.textContent = textoBotao();
+    }
+
+    function limpar() {
+      var d = document.getElementById('res');
+      d.innerHTML = '';
+      d.style.display = 'none';
+      return d;
+    }
+
+    function aviso(titulo, texto) {
+      var d = document.getElementById('res');
+      d.innerHTML = '';
+      d.style.display = 'block';
+      var v = el('div', 'vazio');
+      v.innerHTML = ICONE_VAZIO;
+      v.appendChild(el('h2', '', titulo));
+      v.appendChild(el('p', '', texto));
+      d.appendChild(v);
+    }
+
+    function trocarModo(m) {
+      modo = m;
+      ultimaLista = null;
+      var inp = document.getElementById('cod');
+      document.getElementById('aba-codigo').setAttribute('aria-selected', m === 'codigo');
+      document.getElementById('aba-nome').setAttribute('aria-selected', m === 'nome');
+      inp.value = '';
+      limpar();
+      fim();
+      if (m === 'nome') {
+        document.getElementById('rotulo').textContent = 'Nome completo';
+        inp.className = 'modo-nome';
+        inp.placeholder = 'Ex.: Maria da Silva Souza';
+        inp.setAttribute('autocapitalize', 'words');
+        document.getElementById('dica').textContent = 'Digite o nome completo, como está no certificado. Maiúsculas e acentos não importam.';
+      } else {
+        document.getElementById('rotulo').textContent = 'Código do certificado';
+        inp.className = '';
+        inp.placeholder = 'ITM-' + new Date().getFullYear() + '-PAR-XXXXXX';
+        inp.setAttribute('autocapitalize', 'characters');
+        document.getElementById('dica').textContent = 'O código fica logo abaixo do QR, no rodapé do certificado.';
+      }
+      inp.focus();
     }
 
     function baixar(codigo, botao) {
@@ -197,11 +275,18 @@
       });
     }
 
-    function mostrar(r) {
+    function botaoVoltar(d) {
+      var v = el('button', 'voltar', '‹ Voltar à lista');
+      v.onclick = function () { mostrarLista(ultimaLista); };
+      d.appendChild(v);
+    }
+
+    function mostrar(r, daLista) {
       fim();
       var d = document.getElementById('res');
       d.innerHTML = '';
       d.style.display = 'block';
+      if (daLista && ultimaLista) botaoVoltar(d);
 
       if (!r) {
         var v = el('div', 'vazio');
@@ -267,25 +352,67 @@
       d.appendChild(c);
     }
 
-    function erro() {
+    function mostrarLista(lista) {
       fim();
       var d = document.getElementById('res');
       d.innerHTML = '';
       d.style.display = 'block';
-      var v = el('div', 'vazio');
-      v.innerHTML = ICONE_VAZIO;
-      v.appendChild(el('h2', '', 'Não foi possível consultar'));
-      v.appendChild(el('p', '', 'Houve uma falha na consulta. Tente novamente em instantes.'));
-      d.appendChild(v);
+
+      if (!lista || !lista.length) {
+        ultimaLista = null;
+        aviso('Nenhum certificado encontrado', 'Confira se digitou o nome completo, igual ao do certificado. Maiúsculas e acentos não importam.');
+        return;
+      }
+      ultimaLista = lista;
+
+      var resumo = el('p', 'resumo');
+      resumo.appendChild(el('strong', '', lista.length + (lista.length === 1 ? ' certificado' : ' certificados')));
+      resumo.appendChild(document.createTextNode(' em nome de ' + lista[0].nome + '. Toque em um para abrir.'));
+      d.appendChild(resumo);
+
+      var anoAtual = null;
+      lista.forEach(function (r) {
+        if (r.ano !== anoAtual) {
+          anoAtual = r.ano;
+          d.appendChild(el('h3', 'ano', r.ano || 'Sem ano'));
+        }
+        var tipo = String(r.tipo || '').trim().normalize('NFC');
+        var item = el('button', 'item ' + (CLASSE[tipo] || ''));
+        item.appendChild(el('span', 'tag', tipo || 'Certificado'));
+        item.appendChild(el('span', 'main', tipo === 'Organização' ? 'Organização da ITINERA MUN' : (String(r.evento || '').trim() || TITULO[tipo] || 'Certificado')));
+        var det = tipo === 'Premiação' ? r.premio : r.funcao;
+        if (String(det || '').trim()) item.appendChild(el('span', 'det', String(det).trim()));
+        if (String(r.data || '').trim()) item.appendChild(el('span', 'data', String(r.data).trim()));
+        item.onclick = function () { abrir(r.codigo, item); };
+        d.appendChild(item);
+      });
+    }
+
+    function abrir(codigo, item) {
+      item.disabled = true;
+      chamar('buscar', codigo).then(function (r) { mostrar(r, true); }).catch(erro);
+    }
+
+    function erro() {
+      fim();
+      aviso('Não foi possível consultar', 'Houve uma falha na consulta. Tente novamente em instantes.');
     }
 
     function buscar() {
-      var cod = document.getElementById('cod').value;
-      if (!cod.trim()) return;
+      var valor = document.getElementById('cod').value.trim();
+      if (!valor) return;
+      if (modo === 'nome' && valor.split(/\s+/).length < 2) {
+        aviso('Digite o nome completo', 'A pesquisa por nome precisa de nome e sobrenome, como está no certificado.');
+        return;
+      }
       var b = document.getElementById('btn');
       b.disabled = true;
       b.textContent = 'Buscando...';
-      chamar('buscar', cod.trim()).then(mostrar).catch(erro);
+      if (modo === 'nome') {
+        chamar('nome', valor).then(mostrarLista).catch(erro);
+      } else {
+        chamar('buscar', valor).then(function (r) { mostrar(r, false); }).catch(erro);
+      }
     }
 
     document.getElementById('cod').addEventListener('keydown', function (e) {
@@ -298,8 +425,9 @@
     if (inicial) {
       document.getElementById('cod').value = inicial;
       buscar();
+    } else {
+      fetch(API + '?acao=ping').catch(function () {});
     }
-    if (!inicial) fetch(API + '?acao=ping').catch(function () {});
   </script>
 </body>
 </html>
