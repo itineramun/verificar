@@ -408,15 +408,17 @@
         return;
       }
 
-      var tipo = String(r.tipo || '').trim().normalize('NFC');
+      var nomeTipo = String(r.tipo || '').trim().normalize('NFC');
+      var tipo = String(r.base || r.tipo || '').trim().normalize('NFC');
       var status = String(r.status).trim();
       var valido = status.toLowerCase() === 'válido';
-      var titulo = TITULO[tipo] || 'Certificado';
+      var titulo = nomeTipo !== tipo ? nomeTipo : (TITULO[tipo] || 'Certificado');
 
       ASSUNTO = 'Problema com o certificado ' + r.codigo;
       atualizarContato();
 
       var c = el('article', 'cert ' + (CLASSE[tipo] || '') + (valido ? '' : ' rev'));
+      if (r.cor && valido) c.style.setProperty('--acento', r.cor);
 
       var topo = el('div', 'topo');
       var seloWrap = el('div');
@@ -486,9 +488,11 @@
           anoAtual = r.ano;
           d.appendChild(entra(el('h3', 'ano', r.ano || 'Sem ano'), Math.min(n++, 8)));
         }
-        var tipo = String(r.tipo || '').trim().normalize('NFC');
+        var nomeTipo = String(r.tipo || '').trim().normalize('NFC');
+        var tipo = String(r.base || r.tipo || '').trim().normalize('NFC');
         var item = entra(el('button', 'item ' + (CLASSE[tipo] || '')), Math.min(n++, 8));
-        item.appendChild(el('span', 'tag', tipo || 'Certificado'));
+        if (r.cor) item.style.setProperty('--acento', r.cor);
+        item.appendChild(el('span', 'tag', nomeTipo || 'Certificado'));
         item.appendChild(el('span', 'main', tipo === 'Organização' ? 'Organização da ITINERA MUN' : (String(r.evento || '').trim() || TITULO[tipo] || 'Certificado')));
         var det = tipo === 'Premiação' ? r.premio : r.funcao;
         if (String(det || '').trim()) item.appendChild(el('span', 'det', String(det).trim()));
